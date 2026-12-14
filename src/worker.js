@@ -24,9 +24,10 @@ async function init(db) {
     db.prepare("CREATE TABLE IF NOT EXISTS meta(k TEXT PRIMARY KEY,v)"),
     db.prepare("CREATE TABLE IF NOT EXISTS users(username TEXT PRIMARY KEY,name TEXT,role TEXT,salt TEXT,hash TEXT,pv INTEGER DEFAULT 1,mc INTEGER DEFAULT 0)"),
     db.prepare("CREATE TABLE IF NOT EXISTS fails(username TEXT PRIMARY KEY,n INTEGER,until INTEGER)"),
-    db.prepare("CREATE TABLE IF NOT EXISTS photos(id TEXT PRIMARY KEY,mime TEXT,data TEXT,created INTEGER)"),
+    db.prepare("CREATE TABLE IF NOT EXISTS photos(id TEXT PRIMARY KEY,mime TEXT,data TEXT,created INTEGER,used INTEGER DEFAULT 0)"),
     db.prepare("INSERT OR IGNORE INTO meta(k,v) VALUES('rev',0)"),
   ]);
+  try { await db.prepare("ALTER TABLE photos ADD COLUMN used INTEGER DEFAULT 1").run(); } catch (e) {}
   let s = await db.prepare("SELECT v FROM meta WHERE k='secret'").first();
   if (!s) {
     const v = hex(crypto.getRandomValues(new Uint8Array(32)));
@@ -45,9 +46,18 @@ const DEPTS = ["Oil", "GPP", "Mechanical", "Instrument", "HVAC", "Reliability", 
 const CATS = ["Unsafe Act", "Unsafe Condition", "Positive Observation"], SEV = ["Low", "Medium", "High"], SHIFTS = ["Day", "Night"];
 const INCT = ["Incident", "Accident", "Near Miss"], INJ = ["None", "First Aid", "Recordable", "LTI"];
 const ASG = ["Operation – Oil – Supervisor", "Operation – Oil – Foreman", "Operation – GPP – Supervisor", "Operation – GPP – Foreman", "Maintenance – Mechanical", "Maintenance – Instrument", "Maintenance – HVAC", "Maintenance – Reliability", "Maintenance – Control System", "Workshop – Coordinator", "Workshop – Supervisor", "Administration – Superintendent", "Administration – Service Coordinator"];
-const PROMPT = `You extract HSE (health, safety, environment) records from a document for an oil processing station (CPF). The document may be Arabic or English, typed or handwritten, a form or a table. Return ONLY a JSON array, no markdown and no commentary. Each element is one observation/violation or one incident:
-{"kind":"obs" or "inc","form":one of ${JSON.stringify(FORMS)},"type":(incidents only) one of ${JSON.stringify(INCT)},"injury":(incidents only) one of ${JSON.stringify(INJ)},"date":"YYYY-MM-DD" or "","dept":one of ${JSON.stringify(DEPTS)},"loc":"","cat":one of ${JSON.stringify(CATS)},"sev":"Low" or "Medium" or "High","shift":"Day" or "Night","ptw":"permit number if written","resp":(who must fix it) one of ${JSON.stringify(ASG)} or "","person":"name if written","due":"YYYY-MM-DD" or "","status":"Open" or "Closed","desc":"the finding, in English, short and factual"}
-Use "" when unknown. Never invent facts. If the document has no such records, return [].`;
+const today = () => new Date(Date.now() + 3 * 3600e3).toISOString().slice(0, 10);
+const PROMPT = () => `You are a careful data-entry assistant for the HSE (health, safety, environment) team of an oil processing station (CPF) in Iraq. Read the document and extract every observation/violation and every incident or near miss. The document may be Arabic or English, typed or handwritten, a form, a checklist or a table. Today's date is ${today()}.
+Return ONLY a JSON array (no markdown, no commentary). One element per distinct finding or table row. Do not merge different findings and do not split one finding into several. Ignore headers, footers, titles, signatures and blank rows. Element format:
+{"kind":"obs" or "inc","form":one of ${JSON.stringify(FORMS)},"type":(incidents only) one of ${JSON.stringify(INCT)},"injury":(incidents only) one of ${JSON.stringify(INJ)},"date":"YYYY-MM-DD" or "","dept":one of ${JSON.stringify(DEPTS)},"loc":"area / unit / equipment location","cat":one of ${JSON.stringify(CATS)},"sev":"Low" or "Medium" or "High","shift":"Day" or "Night","ptw":"permit number","resp":(who must fix it) one of ${JSON.stringify(ASG)} or "","person":"name if written","due":"YYYY-MM-DD" or "","status":"Open" or "Closed","desc":"the finding in clear English, short and factual, keeping equipment tags (e.g. P-101) and numbers","source":"the original wording from the document, max 120 characters","confidence":"high" or "medium" or "low"}
+Rules:
+- Dates: documents normally write DD/MM/YYYY; output YYYY-MM-DD. Convert Arabic-Indic digits (٠-٩) to normal digits. If the year is missing use the current year. Resolve words like today/yesterday (اليوم/أمس) from today's date. If a date is unreadable use "".
+- Departments: النفط/Oil -> "Oil"; الغاز/Gas/GPP -> "GPP"; ميكانيك/Mechanical -> "Mechanical"; أجهزة دقيقة/Instrument -> "Instrument"; تكييف/HVAC -> "HVAC"; موثوقية/Reliability -> "Reliability"; نظام تحكم/Control System/DCS -> "Control System"; الورشة/Workshop -> "Workshop"; إدارة/Administration -> "Administration".
+- Activity: جولة سلامة/Safety Tour; صيد المخاطر/Hazard Hunt; تفتيش/Inspection; تدقيق/Audit. Use the one named in the document, otherwise the closest.
+- Category: Unsafe Act = a person's behaviour; Unsafe Condition = equipment, area or housekeeping; Positive Observation = good practice.
+- Severity: High = risk of serious injury, fire, explosion, gas release or immediate danger; Low = minor housekeeping; otherwise Medium.
+- Use "" for anything not clearly stated. Never invent facts, names, dates or numbers. Lower the confidence when handwriting or the scan is hard to read.
+- If the document has no such records, return [].`;
 const pick = (v, a, d) => (a.includes(v) ? v : d);
 const dt = v => (/^\d{4}-\d{2}-\d{2}$/.test(v || "") ? v : "");
 const tx = (v, n = 300) => String(v == null ? "" : v).slice(0, n).trim();
@@ -57,13 +67,18 @@ function clean(x) {
   const o = { kind: inc ? "inc" : "obs", date: dt(x.date), dept: pick(x.dept, DEPTS, "Oil"), sev: pick(x.sev, SEV, "Medium"), shift: pick(x.shift, SHIFTS, "Day"), desc: tx(x.desc, 500), resp: pick(x.resp, ASG, "") };
   if (inc) { o.type = pick(x.type, INCT, "Incident"); o.inj = pick(x.injury, INJ, "None"); o.lost = 0; }
   else { o.form = pick(x.form, FORMS, FORMS[0]); o.cat = pick(x.cat, CATS, "Unsafe Condition"); o.loc = tx(x.loc, 80); o.ptw = tx(x.ptw, 40); o.person = tx(x.person, 60); o.due = dt(x.due); o.status = x.status === "Closed" ? "Closed" : "Open"; }
+  o.conf = pick(x.confidence, ["high", "medium", "low"], "medium"); o.src = tx(x.source, 160);
   return o;
 }
 function parseOut(t) {
   t = String(t || "");
-  let a = t.indexOf("["), b = t.lastIndexOf("]");
-  if (a < 0 || b < a) { a = t.indexOf("{"); b = t.lastIndexOf("}"); if (a < 0 || b < a) return []; try { return [JSON.parse(t.slice(a, b + 1))]; } catch (e) { return []; } }
-  try { return JSON.parse(t.slice(a, b + 1)); } catch (e) { return []; }
+  const a = t.indexOf("[");
+  if (a < 0) { const a2 = t.indexOf("{"), b2 = t.lastIndexOf("}"); try { return a2 >= 0 ? [JSON.parse(t.slice(a2, b2 + 1))] : []; } catch (e) { return []; } }
+  const b = t.lastIndexOf("]");
+  if (b > a) { try { return JSON.parse(t.slice(a, b + 1)); } catch (e) {} }
+  let c = t.lastIndexOf("}");
+  while (c > a) { try { return JSON.parse(t.slice(a, c + 1) + "]"); } catch (e) { c = t.lastIndexOf("}", c - 1); } }
+  return [];
 }
 async function viaClaude(env, body) {
   let c;
@@ -73,7 +88,7 @@ async function viaClaude(env, body) {
     c = [{ type: "image", source: { type: "base64", media_type: m[1], data: m[2] } }];
   } else if (body.kind === "pdf") c = [{ type: "document", source: { type: "base64", media_type: "application/pdf", data: String(body.pdf || "") } }];
   else c = [{ type: "text", text: "DOCUMENT:\n" + String(body.text || "") }];
-  c.push({ type: "text", text: PROMPT });
+  c.push({ type: "text", text: PROMPT() });
   const r = await fetch("https://api.anthropic.com/v1/messages", { method: "POST", headers: { "x-api-key": env.ANTHROPIC_API_KEY, "anthropic-version": "2023-06-01", "content-type": "application/json" }, body: JSON.stringify({ model: env.CLAUDE_MODEL || "claude-sonnet-5-5", max_tokens: 4000, messages: [{ role: "user", content: c }] }) });
   const j = await r.json();
   if (!r.ok) throw new Error((j.error && j.error.message) || "Claude API error " + r.status);
@@ -83,13 +98,13 @@ async function viaWorkersAI(env, body) {
   if (!env.AI) throw new Error("AI is not configured on this Worker");
   if (body.kind === "pdf") throw new Error("PDF files need the Claude API key. Upload a photo or screenshot of the page instead.");
   if (body.kind === "image") {
-    const V = "@cf/meta/llama-3.2-11b-vision-instruct", args = { messages: [{ role: "user", content: PROMPT }], image: body.image, max_tokens: 2000 };
+    const V = "@cf/meta/llama-3.2-11b-vision-instruct", args = { messages: [{ role: "user", content: PROMPT() }], image: body.image, max_tokens: 3000 };
     let r;
     try { r = await env.AI.run(V, args); }
     catch (e) { if (/agree|licen/i.test(String(e && e.message))) { await env.AI.run(V, { prompt: "agree" }); r = await env.AI.run(V, args); } else throw e; }
     return r.response || r.result || "";
   }
-  const r = await env.AI.run("@cf/meta/llama-3.1-8b-instruct", { messages: [{ role: "system", content: PROMPT }, { role: "user", content: "DOCUMENT:\n" + String(body.text || "") }], max_tokens: 2000 });
+  const r = await env.AI.run("@cf/meta/llama-3.1-8b-instruct", { messages: [{ role: "system", content: PROMPT() }, { role: "user", content: "DOCUMENT:\n" + String(body.text || "") }], max_tokens: 3000 });
   return r.response || "";
 }
 const cookie = (t, age) => `hse=${t}; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=${age}`;
@@ -107,7 +122,8 @@ async function auth(req, db) {
 }
 const pub = u => ({ username: u.username, name: u.name, role: u.role, mc: u.mc ? 1 : 0 });
 const rnd = n => hex(crypto.getRandomValues(new Uint8Array(n)));
-const refs = d => ["img1", "img2", "caImg"].map(k => d && d[k]).filter(v => typeof v === "string" && v.startsWith("ph:")).map(v => v.slice(3));
+const refs = d => [...["img1", "img2", "caImg"].map(k => d && d[k]), ...((d && Array.isArray(d.ev)) ? d.ev : [])].filter(v => typeof v === "string" && v.startsWith("ph:")).map(v => v.slice(3));
+async function dropPhotos(db, ids) { for (const r of ids) { const u = await db.prepare("SELECT 1 AS x FROM records WHERE data LIKE ?1 LIMIT 1").bind(`%"ph:${r}"%`).first(); if (!u) await db.prepare("DELETE FROM photos WHERE id=?1").bind(r).run(); } }
 const b64 = buf => { let s = ""; const a = new Uint8Array(buf); for (let i = 0; i < a.length; i += 8192) s += String.fromCharCode(...a.subarray(i, i + 8192)); return btoa(s); };
 const bump = db => db.prepare("UPDATE meta SET v=v+1 WHERE k='rev'");
 const bad = (m, s = 400) => J({ error: m }, s);
@@ -212,7 +228,8 @@ export default {
         const buf = await req.arrayBuffer();
         if (buf.byteLength > 400000) return bad("photo too large", 413);
         const id = rnd(8);
-        await db.prepare("INSERT INTO photos(id,mime,data,created) VALUES(?1,?2,?3,?4)").bind(id, mime, b64(buf), Date.now()).run();
+        await db.prepare("DELETE FROM photos WHERE used=0 AND created<?1").bind(Date.now() - 864e5).run();
+        await db.prepare("INSERT INTO photos(id,mime,data,created,used) VALUES(?1,?2,?3,?4,0)").bind(id, mime, b64(buf), Date.now()).run();
         return J({ id });
       }
     }
@@ -236,29 +253,34 @@ export default {
       if (body.length > 20000) return bad("record too large", 413);
       let d; try { d = JSON.parse(body); } catch (e) { return bad("bad json"); }
       const o = await old();
+      const nb = JSON.parse(body);
+      const evOk = (oe, ne) => Array.isArray(ne) && (oe || []).every(r => ne.includes(r));
       if (!admin) {
         if (col === "mh" || col === "cfg") return bad("admin only", 403);
-        if ((col === "inc" || col === "plan") && o) return bad("only admin can edit existing records", 403);
-        if (col === "obs" && o) {
+        if (col === "plan" && o) return bad("only admin can edit existing records", 403);
+        if ((col === "obs" || col === "inc") && o) {
           d = { ...o };
-          for (const k of ["ca", "caDate", "caImg"]) { const v = JSON.parse(body)[k]; if (v === undefined) delete d[k]; else d[k] = v; }
+          for (const k of col === "obs" ? ["ca", "caDate", "caImg"] : []) { if (nb[k] === undefined) delete d[k]; else d[k] = nb[k]; }
+          if (evOk(o.ev, nb.ev)) d.ev = nb.ev;
         } else {
           d.by = me.name;
           if (col === "obs") { d.status = "Open"; delete d.ca; delete d.caDate; delete d.caImg; }
         }
       }
+      if (Array.isArray(d.ev)) d.ev = d.ev.filter(r => typeof r === "string" && /^ph:[0-9a-f]{16}$/.test(r)).slice(0, 12); else delete d.ev;
       d.id = id;
       const st = [db.prepare("INSERT INTO records(col,id,data,updated) VALUES(?1,?2,?3,?4) ON CONFLICT(col,id) DO UPDATE SET data=excluded.data,updated=excluded.updated").bind(col, id, JSON.stringify(d), Date.now()), bump(db)];
-      if (o) { const keep = new Set(refs(d)); for (const r of refs(o)) if (!keep.has(r)) st.push(db.prepare("DELETE FROM photos WHERE id=?1").bind(r)); }
+      const rs = refs(d);
+      if (rs.length) st.push(db.prepare(`UPDATE photos SET used=1 WHERE id IN (${rs.map((_, i) => "?" + (i + 1)).join(",")})`).bind(...rs));
       await db.batch(st);
+      if (o) { const keep = new Set(rs); await dropPhotos(db, refs(o).filter(r => !keep.has(r))); }
       return J({ ok: true });
     }
     if (M === "DELETE") {
       if (!admin) return bad("admin only", 403);
       const o = await old();
-      const st = [db.prepare("DELETE FROM records WHERE col=?1 AND id=?2").bind(col, id), bump(db)];
-      if (o) for (const r of refs(o)) st.push(db.prepare("DELETE FROM photos WHERE id=?1").bind(r));
-      await db.batch(st);
+      await db.batch([db.prepare("DELETE FROM records WHERE col=?1 AND id=?2").bind(col, id), bump(db)]);
+      if (o) await dropPhotos(db, refs(o));
       return J({ ok: true });
     }
     return bad("not found", 404);
