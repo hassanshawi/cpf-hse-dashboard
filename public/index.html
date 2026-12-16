@@ -2,9 +2,13 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<title>CPF HSE Observation Indicators Dashboard</title>
+<title>CPF HSE Performance Indicators</title>
 <meta name="claude:search" content="HSE team observation indicators dashboard for the CPF oil processing station. Log observations, violations, closure status and owners, plus incidents and near misses, with leading and lagging indicators. HSE KPI tracker dashboard.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0b5cab">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <style>
 :root{--bg:#f3f5f8;--card:#fff;--tx:#14202e;--mu:#667487;--bd:#e2e7ee;--pr:#0b5cab;--ok:#1e9e63;--wn:#e8a317;--er:#d23b3b;--pl:#c7d3e2;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e141c;--card:#17202b;--tx:#e8eef5;--mu:#92a1b4;--bd:#273444;--pr:#4aa0ee;--pl:#3a4b60}}
@@ -95,6 +99,27 @@ input[type=file]::file-selector-button{background:var(--fill);color:var(--pr);bo
 header{justify-content:flex-start}header h1{flex:1;min-width:190px}.sfi{display:flex}
 .evw{position:relative;display:inline-block}.evx{position:absolute;top:-6px;inset-inline-end:-4px;background:var(--er);color:#fff;border-radius:50%;width:16px;height:16px;font-size:11px;text-align:center;line-height:16px;cursor:pointer}
 .cf{font-size:11px;padding:2px 9px;border-radius:99px;margin-inline-start:10px;font-weight:600}.cf.high{background:#34c75922;color:var(--ok)}.cf.medium{background:#ff950022;color:var(--wn)}.cf.low{background:#ff3b3022;color:var(--er)}.cd.lowc{outline:1px solid var(--er)}
+.gr{grid-template-columns:repeat(auto-fit,minmax(min(460px,100%),1fr));gap:16px}main{max-width:1320px}
+.prow{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}.prow select{min-width:180px;font-weight:600}.mu{color:var(--mu)}.sm{font-size:12px;margin:10px 0 0}
+.al{background:rgba(255,59,48,.10);border:1px solid rgba(255,59,48,.45)}
+.an{padding:28px 30px}.an h3{font-size:20px;margin-bottom:18px}.an h3 small{font-size:13px;color:var(--mu);font-weight:500;margin-inline-start:12px}
+.an h4{margin:0 0 12px;font-size:12px;text-transform:uppercase;letter-spacing:.7px;color:var(--mu);display:flex;align-items:center;gap:8px}
+.ex p{margin:0 0 11px;font-size:15px;line-height:1.7}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:16px;margin:20px 0 16px}
+.sw{border-radius:16px;padding:18px 22px;background:var(--fill)}.sw ul{list-style:none;margin:0;padding:0}.sw li{display:flex;gap:11px;align-items:flex-start;margin:0 0 12px;font-size:14px;line-height:1.55}
+.sw.g h4{color:#1e9e63}.sw.r h4{color:#ff3b30}.sw.b h4{color:#007aff}.bu{flex:none;width:8px;height:8px;border-radius:50%;margin-top:7px}
+.ic.s2{width:30px;height:30px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;margin-inline-end:10px}
+.hr{display:grid;grid-template-columns:150px 1fr 34px;gap:10px;align-items:center;margin:10px 0;font-size:13px}.wide .hr{grid-template-columns:210px 1fr 34px}
+.hl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;direction:ltr;text-align:left}
+.hbar{height:26px;border-radius:9px;background:var(--fill);overflow:hidden}.hin{display:flex;height:100%}
+.hin i{display:flex;align-items:center;justify-content:center;min-width:22px;color:#fff;font-style:normal;font-size:11px;font-weight:700}.ht{text-align:end}
+.hr2{display:grid;grid-template-columns:150px 1fr 54px;gap:10px;align-items:center;margin:14px 0;font-size:13px}
+.b1{min-width:32px;height:18px;margin:3px 0;border-radius:6px;display:flex;align-items:center;justify-content:flex-end;padding:0 7px;color:#fff;font-size:11px;font-weight:700}
+.pc{text-align:center;border-radius:99px;padding:4px 0;font-size:12px;background:rgba(142,142,147,.2)}.pc.g{background:rgba(52,199,89,.22);color:#1e9e63}.pc.o{background:rgba(255,149,0,.22);color:#c76e00}.pc.r{background:rgba(255,59,48,.2);color:#ff3b30}
+.lg2{display:grid;gap:10px;margin-top:16px}.li{display:flex;gap:10px;align-items:flex-start}.li s{flex:none;width:14px;height:14px;border-radius:5px;margin-top:2px;text-decoration:none}.li b{display:block;font-size:13px}.li small{display:block;color:var(--mu);font-size:12px;line-height:1.4}
+.dn{display:flex;gap:26px;align-items:center;flex-wrap:wrap}.dn svg{width:170px;height:170px;flex:none}.dn .lg2{flex:1;min-width:230px;margin:0}
+.mix{display:flex;height:24px;border-radius:9px;overflow:hidden;background:var(--fill);margin:8px 0}.mix i{display:flex;align-items:center;justify-content:center;color:#fff;font-style:normal;font-size:11px;font-weight:700}
+.sub{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--mu);margin:20px 0 0}.sub:first-of-type{margin-top:0}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
@@ -102,8 +127,8 @@ header{justify-content:flex-start}header h1{flex:1;min-width:190px}.sfi{display:
 </head>
 <body>
 <header>
- <img class="lgi" alt="ANTON" style="height:30px;background:#fff;border-radius:6px;padding:3px 8px"><span class="sfi"></span><h1>HSE Observation Indicators – CPF<small>CPF HSE Observation Indicators Dashboard</small></h1>
- <nav id="nav"></nav><span><button class="btn s" onclick="expX()">⬇ Excel</button> <button class="btn s" onclick="expP()">⬇ PDF</button> <button class="btn s" id="impb" style="display:none;background:var(--pr)" onclick="tab='imp';rr()">⬆ Import</button></span><button class="btn s" style="background:#667487" onclick="bak()">💾 Backup</button> <label class="btn s" style="display:inline-block;background:#667487;color:#fff">Restore<input type="file" accept=".json" hidden onchange="rst(this.files[0])"></label> <span id="me"></span> <span id="clk" style="font-size:12px;direction:ltr;font-weight:700"></span> <span id="st"></span>
+ <img class="lgi" alt="ANTON" style="height:30px;background:#fff;border-radius:6px;padding:3px 8px"><span class="sfi"></span><h1>CPF HSE Performance Indicators<small>Observations · Incidents · Corrective Actions</small></h1>
+ <nav id="nav"></nav><span><button class="btn s" onclick="expX()">⬇ Excel</button> <button class="btn s" onclick="expP()">⬇ PDF</button> <button class="btn s" id="inst" style="display:none;background:#667487">Install app</button> <button class="btn s" id="impb" style="display:none;background:var(--pr)" onclick="tab='imp';rr()">⬆ Import</button></span><button class="btn s" style="background:#667487" onclick="bak()">💾 Backup</button> <label class="btn s" style="display:inline-block;background:#667487;color:#fff">Restore<input type="file" accept=".json" hidden onchange="rst(this.files[0])"></label> <span id="me"></span> <span id="clk" style="font-size:12px;direction:ltr;font-weight:700"></span> <span id="st"></span>
 </header>
 <main id="app"></main>
 <script>
@@ -123,9 +148,9 @@ let S={obs:[],inc:[],plan:[],mh:[],cfg:[]},tab="dash",db=null,yr=String(new Date
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
-const st=o=>o.status==="Closed"?"Closed":o.ca?"Action Taken":(o.due&&o.due<today()?"Overdue":"Open");
+const st=o=>o.status==="Closed"||o.ca?"Closed":(o.due&&o.due<today()?"Overdue":"Open");
 const days=o=>Math.floor((new Date(today())-new Date(o.due))/864e5);
-const tag=o=>{const s=st(o);return `<span class="tag ${s==="Action Taken"?"Taken":s}">${s}${s==="Overdue"?" · "+days(o)+"d":""}</span>`};
+const tag=o=>{const s=st(o);return `<span class="tag ${s}">${s}${s==="Overdue"?" · "+days(o)+"d":""}</span>`};
 const late=()=>S.obs.filter(x=>st(x)==="Overdue");
 const alertBar=()=>{const l=late();return l.length?`<div class="al"><b>⚠ ${l.length} observation${l.length>1?"s":""} passed the due date without a corrective action</b><span>${l.slice(0,5).map(x=>esc(x.no||String(x.desc).slice(0,20))+" ("+days(x)+"d)").join(" · ")}${l.length>5?" …":""}</span></div>`:""};
 const caCell=x=>x.ca?`${esc(x.ca)}<br><small>${esc(x.caDate||"")}${x.due&&x.caDate>x.due?" · done late":""}</small>${x.caImg?`<br><img src="${ps(x.caImg)}" class="th" onclick="zoom(this.src)">`:""}`:'<small style="color:var(--mu)">—</small>';
@@ -145,7 +170,7 @@ function bars(groups,series){ // groups:[{l,v:[..]}]
  const mx=Math.max(1,...groups.flatMap(g=>g.v));
  return `<div class="bars">${groups.map(g=>`<div class="g"><div class="pr">${g.v.map((v,i)=>`<div class="b" style="height:${v/mx*100}%;background:${series[i][1]}"><i>${v}</i></div>`).join("")}</div><div class="lb">${esc(g.l)}</div></div>`).join("")||'<div class="lb">No data</div>'}</div><div class="lg">${series.map(s=>`<span><s style="background:${s[1]}"></s>${s[0]}</span>`).join("")}</div>`;
 }
-function dash(){
+function dashOld(){
  const o=S.obs.filter(x=>(x.date||"").startsWith(yr)),c={Open:0,"Action Taken":0,Closed:0,Overdue:0};o.forEach(x=>c[st(x)]++);
  const pl=S.plan.filter(x=>(x.month||"").startsWith(yr)),P=pl.reduce((a,x)=>a+ +x.planned,0),C=pl.reduce((a,x)=>a+ +x.conducted,0);
  const safety=safetyKpi();const comp=P?Math.round(Math.min(C,P)/P*100):0;
@@ -223,12 +248,217 @@ function mhDay(d){const m=S.mh.find(x=>x.month===d.slice(0,7));return m?(+m.hour
 function mhRange(a,b){let t=0;for(const d=new Date(a+"T00:00:00Z"),e=new Date(b+"T00:00:00Z");d<e;d.setUTCDate(d.getUTCDate()+1))t+=mhDay(d.toISOString().slice(0,10));return Math.round(t)}
 const startDate=()=>cfg().start||[...S.obs,...S.inc].map(x=>x.date).filter(Boolean).sort()[0]||today();
 function mhYear(y){const s0=startDate(),from=s0>y+"-01-01"?s0:y+"-01-01",t=new Date(today()+"T00:00:00Z");t.setUTCDate(t.getUTCDate()+1);let to=t.toISOString().slice(0,10);const end=(+y+1)+"-01-01";if(to>end)to=end;return from<to?mhRange(from,to):0}
-function safetyKpi(){const mh=mhYear(yr),ic=S.inc.filter(x=>(x.date||"").startsWith(yr)),rec=ic.filter(x=>x.inj==="Recordable"||x.inj==="LTI").length,lti=ic.filter(x=>x.inj==="LTI").length;
+function safetyKpiOld(){const mh=mhYear(yr),ic=S.inc.filter(x=>(x.date||"").startsWith(yr)),rec=ic.filter(x=>x.inj==="Recordable"||x.inj==="LTI").length,lti=ic.filter(x=>x.inj==="LTI").length;
  const lastD=(f,b)=>{const base=b||startDate(),r=S.inc.filter(f).map(x=>x.date).sort().pop();return r&&r>base?r:base};
  const since=(f,b)=>Math.max(0,Math.floor((new Date(today())-new Date(lastD(f,b)))/864e5)),safe=(f,b)=>{const d=lastD(f,b);return d<today()?mhRange(d,today()):0};
  const fi=x=>x.type!=="Near Miss",fl=x=>x.inj==="LTI",n=v=>v.toLocaleString("en-US");
  const k=(v,l,c)=>`<div class="k" style="border-color:${c}"><b>${v}</b><span>${l}</span></div>`;
  return `<div class="kp">${k(mh?(rec*2e5/mh).toFixed(2):"-","TRIR (Recordables \u00d7 200,000 \u00f7 MH)","#7b4fd1")}${k(mh?(lti*1e6/mh).toFixed(2):"-","LTIFR (LTI \u00d7 1,000,000 \u00f7 MH)","#7b4fd1")}${k(n(mh),"Man-hours "+yr+" (automatic)","#667487")}${k(since(fi,cfg().lastInc),"Days w/o Incident","#1e9e63")}${k(n(safe(fi,cfg().lastInc)),"Safe man-hours since last incident","#1e9e63")}${k(since(fl,cfg().lastLTI),"Days w/o LTI","#1e9e63")}${k(n(safe(fl,cfg().lastLTI)),"Safe man-hours since last LTI","#1e9e63")}</div>`}
+/* ===== v3: period, statistics, analysis, dashboard ===== */
+var per=String(new Date().getFullYear());
+var C={open:"#ff9500",closed:"#34c759",over:"#ff3b30",blue:"#007aff",grey:"#8e8e93",purple:"#af52de",teal:"#32ade6",indigo:"#5856d6",yellow:"#ffcc00"};
+function addDays(s,n){const d=new Date(s+"T00:00:00Z");d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)}
+function pk(d){d=String(d||"");if(d.length<7)return"";const y=d.slice(0,4),m=+d.slice(5,7);return"|"+y+"|"+y+"-Q"+Math.ceil(m/3)+"|"+d.slice(0,7)+"|"}
+function inP(d){return per==="all"||pk(d).includes("|"+per+"|")}
+function perLabel(){return per==="all"?"All time":per}
+function pc(a,b){return b?Math.round(a/b*100):0}
+function nm(x){return String(x||"").replace(/\s*\(.*\)\s*$/,"")}
+function tint(h,a){const n=parseInt(h.slice(1),16);return"rgba("+(n>>16)+","+((n>>8)&255)+","+(n&255)+","+a+")"}
+function perRange(){const t=addDays(today(),1),s0=startDate();let a,b;
+ if(per==="all"){a=s0;b=t}
+ else if(/^\d{4}$/.test(per)){a=per+"-01-01";b=(+per+1)+"-01-01"}
+ else if(/Q/.test(per)){const y=+per.slice(0,4),q=+per.slice(6);a=y+"-"+String((q-1)*3+1).padStart(2,"0")+"-01";b=new Date(Date.UTC(y,q*3,1)).toISOString().slice(0,10)}
+ else{const y=+per.slice(0,4),m=+per.slice(5,7);a=per+"-01";b=new Date(Date.UTC(y,m,1)).toISOString().slice(0,10)}
+ return[a>s0?a:s0,b<t?b:t]}
+function mhPer(){const r=perRange();return r[0]<r[1]?mhRange(r[0],r[1]):0}
+function periods(){const t=today(),f=[startDate(),...S.obs.map(x=>x.date),...S.inc.map(x=>x.date)].filter(Boolean).sort()[0]||t,ty=+t.slice(0,4),tm=+t.slice(5,7),ms=[];
+ let y=+f.slice(0,4),m=+f.slice(5,7);while(y<ty||(y===ty&&m<=tm)){ms.push(y+"-"+String(m).padStart(2,"0"));if(++m>12){m=1;y++}}
+ return{years:[...new Set(ms.map(k=>k.slice(0,4)))].reverse(),quarters:[...new Set(ms.map(k=>k.slice(0,4)+"-Q"+Math.ceil(+k.slice(5)/3)))].reverse(),months:ms.reverse()}}
+function perSel(){const p=periods(),o=v=>`<option ${v===per?"selected":""}>${v}</option>`;return`<select onchange="per=this.value;render()"><option value="all" ${per==="all"?"selected":""}>All time</option><optgroup label="Year">${p.years.map(o).join("")}</optgroup><optgroup label="Quarter">${p.quarters.map(o).join("")}</optgroup><optgroup label="Month">${p.months.map(o).join("")}</optgroup></select>`}
+function dObs(){return S.obs.filter(x=>inP(x.date))}
+function dInc(){return S.inc.filter(x=>inP(x.date))}
+function dPlan(){return S.plan.filter(x=>inP((x.month||"")+"-01"))}
+function lastD(f,b){const base=b||startDate(),r=S.inc.filter(f).map(x=>x.date).sort().pop();return r&&r>base?r:base}
+function daysSince(f,b){return Math.max(0,Math.floor((new Date(today())-new Date(lastD(f,b)))/864e5))}
+function stats(){const o=dObs(),ic=dInc(),pl=dPlan(),T=o.length,c=cfg();
+ const cf=(k,L)=>L.map(v=>o.filter(x=>x[k]===v).length);
+ const grp=(a,f)=>{const m={};a.forEach(x=>{const k=f(x);if(k)m[k]=(m[k]||0)+1});return Object.entries(m).sort((a,b)=>b[1]-a[1])};
+ const Z={Open:0,Closed:0,Overdue:0};o.forEach(x=>Z[st(x)]++);
+ const ST=["Open","Closed","Overdue"],dep=DEPTS.map(d=>{const r=o.filter(x=>x.dept===d),v=[0,0,0];r.forEach(x=>v[ST.indexOf(st(x))]++);return{l:d,v,n:r.length}}).sort((a,b)=>b.n-a.n);
+ const act=ACT.map(a=>{const r=pl.filter(x=>x.activity===a),p=r.reduce((s,x)=>s+ +x.planned,0),q=r.reduce((s,x)=>s+ +x.conducted,0);return{l:a,p,c:q,pct:p?Math.round(Math.min(q,p)/p*100):null}});
+ const P=act.reduce((s,x)=>s+x.p,0),Cn=act.reduce((s,x)=>s+x.c,0);
+ const cl=o.filter(x=>st(x)==="Closed").map(x=>({x,cd:x.caDate||x.closed||""})),dtc=cl.filter(y=>y.cd&&y.x.date).map(y=>Math.max(0,(new Date(y.cd)-new Date(y.x.date))/864e5)),wd=cl.filter(y=>y.cd&&y.x.due),onT=wd.filter(y=>y.cd<=y.x.due).length;
+ const openL=o.filter(x=>st(x)!=="Closed"),ovd=o.filter(x=>st(x)==="Overdue");
+ const mh=mhPer(),rec=ic.filter(x=>x.inj==="Recordable"||x.inj==="LTI").length,lti=ic.filter(x=>x.inj==="LTI").length;
+ return{o,ic,pl,T,Z,dep,act,P,C:Cn,planPct:P?Math.round(Math.min(Cn,P)/P*100):null,
+  sev:cf("sev",SEV),cat:cf("cat",CATS),shift:cf("shift",SHIFTS),form:cf("form",FORMS),
+  rep:grp(o,x=>x.by),loc:grp(o.filter(x=>x.cat!=="Positive Observation"),x=>String(x.loc||"").trim()),own:grp(openL,x=>x.resp),
+  avgClose:dtc.length?dtc.reduce((a,b)=>a+b,0)/dtc.length:null,onTimePct:wd.length?Math.round(onT/wd.length*100):null,onTimeN:wd.length,
+  age:openL.length?openL.reduce((s,x)=>s+Math.max(0,(new Date(today())-new Date(x.date))/864e5),0)/openL.length:null,
+  ovd,maxLate:ovd.reduce((m,x)=>Math.max(m,x.due?days(x):0),0),openL,noDue:o.filter(x=>!x.due).length,noOwner:o.filter(x=>!x.resp).length,
+  mh,rec,lti,trir:mh?rec*2e5/mh:null,ltifr:mh?lti*1e6/mh:null,
+  dwi:daysSince(x=>x.type!=="Near Miss",c.lastInc),dwl:daysSince(x=>x.inj==="LTI",c.lastLTI),
+  rate:[c.day?o.filter(x=>x.shift==="Day").length/c.day*100:0,c.night?o.filter(x=>x.shift==="Night").length/c.night*100:0]}}
+function analyze(s){const A={sum:[],str:[],weak:[],act:[]},T=s.T;
+ if(!T&&!s.ic.length){A.sum.push("No observations or incidents were logged in this period.");return A}
+ const forms=FORMS.map((f,i)=>s.form[i]?s.form[i]+" "+f:"").filter(Boolean).join(", ");
+ A.sum.push("In "+perLabel()+" the team logged "+T+" observation"+(T===1?"":"s")+(forms?" ("+forms+")":"")+(s.ic.length?" and "+s.ic.length+" incident / near-miss record"+(s.ic.length===1?"":"s"):"")+".");
+ A.sum.push("Status: "+s.Z.Closed+" closed ("+pc(s.Z.Closed,T)+"%), "+s.Z.Open+" open and "+s.Z.Overdue+" overdue. A finding counts as closed once its corrective action is recorded.");
+ A.sum.push(s.P?"Plan delivery: "+s.C+" of "+s.P+" planned activities were conducted ("+s.planPct+"%).":"No planned activities were entered for this period, so plan delivery cannot be measured.");
+ const td=s.dep.filter(d=>d.n)[0],nd=s.dep.filter(d=>d.n).length;
+ if(td)A.sum.push("Where: findings came from "+nd+" of "+DEPTS.length+" departments, most of them from "+td.l+" ("+td.n+", "+pc(td.n,T)+"% of all findings)."+(s.loc[0]?' The most repeated location is "'+s.loc[0][0]+'" ('+s.loc[0][1]+").":""));
+ if(s.rep[0])A.sum.push("Who: "+nm(s.rep[0][0])+" logged the most observations ("+s.rep[0][1]+", "+pc(s.rep[0][1],T)+"%)."+(s.rep[1]?" Next: "+s.rep.slice(1,3).map(r=>nm(r[0])+" ("+r[1]+")").join(", ")+".":""));
+ const closure=pc(s.Z.Closed,T),pos=pc(s.cat[2],T),hiOpen=s.o.filter(x=>x.sev==="High"&&st(x)!=="Closed").length,acc=s.ic.filter(x=>x.type==="Accident").length;
+ // strengths
+ if(T>=5&&closure>=80)A.str.push("High closure rate: "+closure+"% of findings are closed.");
+ if(T&&!s.Z.Overdue)A.str.push("No overdue actions: every open finding is still within its due date.");
+ if(T>=5&&pos>=15)A.str.push("Healthy positive reporting: "+pos+"% of observations recognise good practice.");
+ if(s.P&&s.planPct>=90)A.str.push("Strong plan delivery: "+s.planPct+"% of planned activities were conducted.");
+ if(s.onTimePct!=null&&s.onTimePct>=85)A.str.push("Timely corrective actions: "+s.onTimePct+"% were done by the due date.");
+ if(s.avgClose!=null&&s.avgClose<=7)A.str.push("Fast turnaround: an average of "+s.avgClose.toFixed(1)+" days from finding to corrective action.");
+ const best=s.dep.filter(d=>d.n>=3&&d.v[1]/d.n>=.8)[0];if(best)A.str.push(best.l+" closes findings best: "+pc(best.v[1],best.n)+"% closed out of "+best.n+".");
+ if(T&&s.rep.length>=3&&s.rep[0][1]/T<=.5)A.str.push("Reporting is shared across the team: "+s.rep.length+" people contributed observations.");
+ if(!acc&&!s.lti)A.str.push("No accidents or lost-time injuries were recorded"+(s.dwi>=30?"; "+s.dwi+" days without an incident.":"."));
+ // weaknesses + actions
+ if(s.Z.Overdue){const od=s.ovd[0]&&grpMax(s.ovd,x=>x.dept);A.weak.push(s.Z.Overdue+" action"+(s.Z.Overdue===1?" is":"s are")+" overdue, the oldest by "+s.maxLate+" days"+(od?", mostly in "+od:"")+".");A.act.push("Review overdue items every week and escalate them to the Assigned To owner and the Superintendent.")}
+ if(T>=5&&closure<60){A.weak.push("Low closure rate: only "+closure+"% closed; "+s.openL.length+" findings still need corrective action.");A.act.push("Agree a closure target (for example 80% within the due date) for every department.")}
+ if(hiOpen){A.weak.push(hiOpen+" high-severity finding"+(hiOpen===1?" is":"s are")+" not closed yet.");A.act.push("Close high-severity findings first and review them in the next safety meeting.")}
+ if(T>=5&&pos<10){A.weak.push("Only "+pos+"% of observations are positive: reporting focuses on problems and rarely recognises good practice.");A.act.push("Ask each Safety Tour to record at least one positive observation.")}
+ const un=s.o.filter(x=>x.cat!=="Positive Observation").length,tu=s.dep[0];
+ if(T>=5&&tu&&un&&tu.n/T>=.4){A.weak.push(tu.l+" accounts for "+pc(tu.n,T)+"% of all findings ("+tu.n+").");A.act.push("Hold a focused review and toolbox talk with "+tu.l+" to remove the repeated causes.")}
+ if(s.loc[0]&&s.loc[0][1]>=3){A.weak.push('The location "'+s.loc[0][0]+'" appears in '+s.loc[0][1]+" findings: a repeat problem area.");A.act.push("Inspect "+s.loc[0][0]+" for the root cause instead of closing each finding separately.")}
+ s.act.filter(a=>a.p&&a.pct<80).forEach(a=>{A.weak.push(a.l+": only "+a.c+" of "+a.p+" planned ("+a.pct+"%).");A.act.push("Re-schedule the missed "+a.l.toLowerCase()+" and protect them in the weekly plan.")});
+ if(s.rate[0]>0&&s.rate[1]>=0&&s.shift[1]+s.shift[0]>=6&&s.rate[1]<s.rate[0]*.5){A.weak.push("Night-shift reporting is low: "+s.rate[1].toFixed(1)+" vs "+s.rate[0].toFixed(1)+" observations per 100 staff on day shift.");A.act.push("Plan safety tours and Hazard Hunts on the night shift as well.")}
+ if(T>=6&&s.rep.length&&s.rep[0][1]/T>.5){A.weak.push(nm(s.rep[0][0])+" logged "+pc(s.rep[0][1],T)+"% of all observations: reporting depends on one person.");A.act.push("Set a minimum monthly number of observations for each team member.")}
+ const silent=TEAM.filter(t=>!s.rep.some(r=>r[0]===t));if(T>=5&&silent.length&&silent.length<TEAM.length)A.weak.push(silent.map(nm).join(", ")+" logged no observations in this period.");
+ if(s.lti||acc){A.weak.push((s.lti?s.lti+" lost-time injur"+(s.lti===1?"y":"ies"):"")+(s.lti&&acc?" and ":"")+(acc?acc+" accident"+(acc===1?"":"s"):"")+" recorded in this period.");A.act.push("Complete the investigation and share the lessons learned with all shifts.")}
+ if(s.age!=null&&s.age>14&&s.openL.length>=3)A.weak.push("Open findings are ageing: they are "+s.age.toFixed(0)+" days old on average.");
+ if(s.noDue||s.noOwner){A.weak.push((s.noDue?s.noDue+" finding"+(s.noDue===1?" has":"s have")+" no due date":"")+(s.noDue&&s.noOwner?" and ":"")+(s.noOwner?s.noOwner+" no owner assigned":"")+".");A.act.push("Always set a due date and an Assigned To owner when logging a finding.")}
+ if(!A.weak.length)A.act.push("Keep the current practice and continue monitoring monthly.");
+ return A}
+function grpMax(a,f){const m={};a.forEach(x=>{const k=f(x);if(k)m[k]=(m[k]||0)+1});const e=Object.entries(m).sort((x,y)=>y[1]-x[1])[0];return e?e[0]:""}
+/* ----- chart helpers ----- */
+function legend(a){return'<div class="lg2">'+a.map(x=>'<div class="li"><s style="background:'+x[0]+'"></s><div><b>'+x[1]+'</b>'+(x[2]?"<small>"+x[2]+"</small>":"")+"</div></div>").join("")+"</div>"}
+function hstack(rows,ser){const mx=Math.max(1,...rows.map(r=>r.v.reduce((a,b)=>a+b,0)));if(!rows.length)return'<p class="mu">No data in this period.</p>';return rows.map(r=>{const t=r.v.reduce((a,b)=>a+b,0);return'<div class="hr"><span class="hl" title="'+esc(r.l)+'">'+esc(r.l)+'</span><div class="hbar"><div class="hin" style="width:'+(t/mx*100)+'%">'+r.v.map((v,i)=>v?'<i style="flex:'+v+";background:"+ser[i][1]+'" title="'+esc(ser[i][0])+": "+v+'">'+v+"</i>":"").join("")+'</div></div><b class="ht">'+t+"</b></div>"}).join("")}
+function hpair(rows){const mx=Math.max(1,...rows.map(r=>Math.max(r.p,r.c)));return rows.map(r=>'<div class="hr2"><span class="hl">'+esc(r.l)+'</span><div><div class="b1" style="width:'+(r.p/mx*100)+"%;background:"+C.grey+'">'+r.p+'</div><div class="b1" style="width:'+(r.c/mx*100)+"%;background:"+C.blue+'">'+r.c+'</div></div><b class="pc '+(r.pct==null?"":r.pct>=90?"g":r.pct>=70?"o":"r")+'">'+(r.pct==null?"\u2013":r.pct+"%")+"</b></div>").join("")}
+function mix(vals,cols){const t=vals.reduce((a,b)=>a+b,0);return'<div class="mix">'+(t?vals.map((v,i)=>v?'<i style="flex:'+v+";background:"+cols[i]+'">'+v+"</i>":"").join(""):"")+"</div>"}
+function vbars(g,ser){const mx=Math.max(1,...g.flatMap(x=>x.v));return'<div class="bars">'+g.map(x=>'<div class="g"><div class="pr">'+x.v.map((v,i)=>'<div class="b" style="height:'+(v/mx*100)+"%;background:"+ser[i][1]+'">'+(v?"<i>"+v+"</i>":"")+"</div>").join("")+'</div><div class="lb">'+esc(x.l)+"</div></div>").join("")+"</div>"}
+function hico(c,p){return'<i class="ic s2" style="background:'+tint(c,.16)+";color:"+c+'">'+ic(P[p],16)+"</i>"}
+function safetyKpi(s){const k=(v,l,c)=>'<div class="k" style="border-color:'+c+'"><b>'+v+"</b><span>"+l+"</span></div>";
+ return'<div class="kp">'+k(s.trir==null?"-":s.trir.toFixed(2),"TRIR (Recordables \u00d7 200,000 \u00f7 MH)","#7b4fd1")+k(s.ltifr==null?"-":s.ltifr.toFixed(2),"LTIFR (LTI \u00d7 1,000,000 \u00f7 MH)","#7b4fd1")+k(s.dwi,"Days w/o Incident","#1e9e63")+k(s.dwl,"Days w/o LTI","#1e9e63")+"</div>"}
+function dash(pdf){const s=stats(),A=analyze(s),T=s.T,Z=s.Z;
+ const kk=(ac,v,l)=>'<div class="k"'+(ac?' style="border-color:'+ac+'"':"")+"><b>"+v+"</b><span>"+l+"</span></div>";
+ const li=(a,c)=>a.length?a.map(t=>'<li><i class="bu" style="background:'+c+'"></i><span>'+esc(t)+"</span></li>").join(""):'<li class="mu">Nothing notable in this period.</li>';
+ const an='<div class="cd an"><h3>'+hico("#af52de","bulb")+"Data Analysis<small>"+esc(perLabel())+" \u00b7 "+T+" observations \u00b7 "+s.ic.length+' incidents</small></h3><div class="ex"><h4>Summary \u2013 what we did and what we have</h4>'+A.sum.map(t=>"<p>"+esc(t)+"</p>").join("")+'</div><div class="two"><div class="sw g"><h4>'+ic(P.check,16)+" Strengths</h4><ul>"+li(A.str,C.closed)+'</ul></div><div class="sw r"><h4>'+ic(P.alert,16)+" Weaknesses</h4><ul>"+li(A.weak,C.over)+'</ul></div></div><div class="sw b"><h4>'+ic(P.target,16)+" Recommended actions</h4><ul>"+li(A.act,C.blue)+"</ul></div></div>";
+ const stLeg=legend([[C.open,"Open \u2014 "+Z.Open+" ("+pc(Z.Open,T)+"%)","Not closed yet. The due date has not passed (or no due date was set)."],[C.closed,"Closed \u2014 "+Z.Closed+" ("+pc(Z.Closed,T)+"%)","Corrective action recorded, so the action is done."],[C.over,"Overdue \u2014 "+Z.Overdue+" ("+pc(Z.Overdue,T)+"%)","The due date passed and no corrective action was recorded."]]);
+ const sevC=[C.over,C.open,C.blue],catC=[C.purple,C.teal,C.closed],shC=[C.yellow,C.indigo];
+ const mixLeg=(vals,names,cols,desc)=>legend(names.map((n,i)=>[cols[i],n+" \u2014 "+vals[i]+" ("+pc(vals[i],T)+"%)",desc[i]]));
+ const yrs=[...new Set([...S.inc.map(x=>(x.date||"").slice(0,4)),today().slice(0,4)])].filter(Boolean).sort();
+ const Y=/^\d{4}/.test(per)?per.slice(0,4):today().slice(0,4),mon=[];for(let m=1;m<=12;m++){const k=Y+"-"+String(m).padStart(2,"0"),r=S.obs.filter(x=>(x.date||"").startsWith(k));mon.push({l:k.slice(5),v:[r.length,r.filter(x=>st(x)==="Closed").length]})}
+ const card=(t,ico,col,body,cls)=>'<div class="cd '+(cls||"")+'"><h3>'+hico(col,ico)+t+"</h3>"+body+"</div>";
+ const charts='<div class="gr big">'
+ +card("Status Overview","check",C.closed,'<div class="dn">'+donut([[Z.Open,C.open],[Z.Closed,C.closed],[Z.Overdue,C.over]])+stLeg+"</div>")
+ +card("Planned vs Conducted","cal",C.blue,hpair(s.act)+legend([[C.grey,"Planned","Activities planned for the period."],[C.blue,"Conducted","Activities actually carried out."]])+'<p class="mu sm">The badge shows conducted \u00f7 planned: green 90% or more, orange 70\u201389%, red below 70%.</p>')
+ +card("Observations by Activity Type","chart",C.blue,hstack(FORMS.map((f,i)=>({l:f,v:[s.form[i]]})),[["Observations",C.blue]])+legend([[C.blue,"Observations","Findings logged under each activity type."]]))
+ +card("Closure Status by Department","clock",C.open,hstack(s.dep.map(d=>({l:d.l,v:d.v})),[["Open",C.open],["Closed",C.closed],["Overdue",C.over]])+legend([[C.open,"Open","Waiting for corrective action, due date not passed."],[C.closed,"Closed","Corrective action done."],[C.over,"Overdue","Due date passed without corrective action."]]))
+ +card("Findings Mix","chart","#af52de",'<p class="sub">Severity</p>'+mix(s.sev.slice().reverse(),sevC)+mixLeg(s.sev.slice().reverse(),["High","Medium","Low"],sevC,["Risk of serious injury, fire, explosion or gas release.","Needs timely correction.","Minor or housekeeping."])+'<p class="sub">Category</p>'+mix(s.cat,catC)+mixLeg(s.cat,CATS,catC,["A person\u2019s behaviour.","Equipment, area or housekeeping.","Good practice that was recognised."])+'<p class="sub">Shift</p>'+mix(s.shift,shC)+mixLeg(s.shift,SHIFTS,shC,["Findings logged on day shift ("+s.rate[0].toFixed(1)+" per 100 staff).","Findings logged on night shift ("+s.rate[1].toFixed(1)+" per 100 staff)."]))
+ +card("Who Logs the Most","user",C.blue,hstack(s.rep.map(r=>({l:nm(r[0]),v:[r[1]]})),[["Observations",C.blue]])+legend([[C.blue,"Observations logged","Number of observations logged under each team member\u2019s name."]]))
+ +card("Open Actions by Assigned To","clock",C.open,hstack(s.own.slice(0,8).map(r=>({l:r[0],v:[r[1]]})),[["Open",C.open]])+legend([[C.open,"Open + overdue","Findings still waiting for corrective action, by who must fix them."]]),"wide")
+ +card("Repeated Locations","eye",C.teal,hstack(s.loc.slice(0,6).map(r=>({l:r[0],v:[r[1]]})),[["Findings",C.teal]])+legend([[C.teal,"Unsafe findings","Locations that appear most often in unsafe acts and unsafe conditions."]]))
+ +card("Incidents by Year","alert",C.over,hstack(yrs.map(y=>({l:y,v:INC.map(t=>S.inc.filter(x=>(x.date||"").startsWith(y)&&x.type===t).length)})),[["Incident",C.open],["Accident",C.over],["Near Miss",C.closed]])+legend([[C.open,"Incident","An event with minor injury, damage or loss."],[C.over,"Accident","An event with injury or serious loss."],[C.closed,"Near Miss","No harm this time, but it could have happened."]])+'<p class="mu sm">In '+esc(perLabel())+": "+s.ic.length+" records, "+s.rec+" recordable, "+s.lti+" lost-time.</p>")
+ +card("Monthly Trend "+Y,"trend",C.closed,vbars(mon,[["Raised",C.blue],["Closed",C.closed]])+legend([[C.blue,"Raised","Findings logged in the month."],[C.closed,"Closed","Of those findings, how many are closed now."]]))
+ +"</div>";
+ return alertBar()+(pdf?"":'<div class="prow"><div><b>Period</b> '+perSel()+'</div><span class="mu">Everything below follows the selected period.</span></div>')
+ +'<div class="kp">'+kk("",s.planPct==null?"\u2013":s.planPct+"%","Planned vs Conducted %")+kk("",T,"Total Observations")+kk("var(--wn)",Z.Open,"Open")+kk("var(--ok)",Z.Closed,"Closed")+kk("var(--er)",Z.Overdue,"Overdue")+"</div>"+safetyKpi(s)+an+charts}
+
+/* ===== v3: professional Excel export (ExcelJS) ===== */
+function exportData(){const s=stats(),A=analyze(s),p=periods(),dt=v=>v?new Date(v+"T00:00:00Z"):null;
+ const obs=[...S.obs].sort((a,b)=>String(a.date).localeCompare(String(b.date))).map(x=>{const cd=x.caDate||x.closed||"";return{no:x.no||"",date:dt(x.date),time:x.time||"",form:x.form||"",cat:x.cat||"",dept:x.dept||"",loc:x.loc||"",shift:x.shift||"",sev:x.sev||"",desc:x.desc||"",ptw:x.ptw||"",resp:x.resp||"",person:x.person||"",by:x.by||"",due:dt(x.due),status:st(x),ca:x.ca||"",caDate:dt(cd),dtc:cd&&x.date?Math.round((new Date(cd)-new Date(x.date))/864e5):"",ev:evList(x).length,key:pk(x.date)||"|"}});
+ const inc=[...S.inc].sort((a,b)=>String(a.date).localeCompare(String(b.date))).map(x=>({no:x.no||"",date:dt(x.date),time:x.time||"",type:x.type||"",inj:x.inj||"None",lost:+x.lost||0,dept:x.dept||"",shift:x.shift||"",sev:x.sev||"",desc:x.desc||"",resp:x.resp||"",by:x.by||"",ev:evList(x).length,key:pk(x.date)||"|"}));
+ const plan=[...S.plan].sort((a,b)=>String(a.month).localeCompare(String(b.month))).map(x=>({month:x.month||"",activity:x.activity||"",planned:+x.planned||0,conducted:+x.conducted||0,pct:+x.planned?Math.min(+x.conducted,+x.planned)/+x.planned:"",key:pk((x.month||"")+"-01")||"|"}));
+ return{per:perLabel(),today:today(),periods:["All time",...p.years,...p.quarters,...p.months],obs,inc,plan,A,stat:{trir:s.trir,ltifr:s.ltifr,dwi:s.dwi,dwl:s.dwl,mh:s.mh},lists:{DEPTS,FORMS,SEV,CATS,SHIFTS,INC,ACT,TEAM}}}
+async function buildXlsx(EJ,D){
+ const wb=new EJ.Workbook();wb.creator="CPF HSE Performance Indicators";wb.created=new Date();wb.calcProperties={fullCalcOnLoad:true};
+ const NAVY="FF0B3D6E",BLUE="FF007AFF",WHITE="FFFFFFFF",thin={style:"thin",color:{argb:"FFD1D1D6"}},bd={top:thin,left:thin,bottom:thin,right:thin};
+ const fill=a=>({type:"pattern",pattern:"solid",fgColor:{argb:a}});
+ const hdr=(row,n,argb)=>{for(let c=1;c<=n;c++){const x=row.getCell(c);x.font={bold:true,color:{argb:WHITE},size:11};x.fill=fill(argb||NAVY);x.alignment={vertical:"middle",horizontal:"center",wrapText:true};x.border=bd}row.height=28};
+ const SM=wb.addWorksheet("Summary",{views:[{showGridLines:false,state:"frozen",ySplit:5}],properties:{tabColor:{argb:BLUE}}});
+ const AN=wb.addWorksheet("Analysis",{views:[{showGridLines:false}],properties:{tabColor:{argb:"FFAF52DE"}}});
+ const OB=wb.addWorksheet("Observations",{views:[{state:"frozen",ySplit:1}],properties:{tabColor:{argb:"FFFF9500"}}});
+ const IN=wb.addWorksheet("Incidents",{views:[{state:"frozen",ySplit:1}],properties:{tabColor:{argb:"FFFF3B30"}}});
+ const PL=wb.addWorksheet("Planned vs Conducted",{views:[{state:"frozen",ySplit:1}],properties:{tabColor:{argb:"FF34C759"}}});
+ const LS=wb.addWorksheet("Lists",{state:"hidden"});
+ D.periods.forEach((v,i)=>{LS.getCell(i+1,1).value=v});
+ const sheet=(ws,cols,rows,dateKeys)=>{ws.columns=cols.map(c=>({header:c[0],key:c[1],width:c[2]}));hdr(ws.getRow(1),cols.length);
+  rows.forEach((r,i)=>{const row=ws.addRow(r);row.eachCell({includeEmpty:true},c=>{c.border=bd;c.alignment={vertical:"top",wrapText:true};if(i%2)c.fill=fill("FFF7F7FA")})});
+  dateKeys.forEach(k=>{ws.getColumn(k).numFmt="yyyy-mm-dd"});ws.getColumn(cols[cols.length-1][1]).hidden=true;
+  ws.autoFilter={from:{row:1,column:1},to:{row:1,column:cols.length}};ws.pageSetup={orientation:"landscape",fitToPage:true,fitToWidth:1,fitToHeight:0}};
+ sheet(OB,[["No.","no",14],["Date","date",12],["Time","time",8],["Activity Type","form",16],["Category","cat",21],["Department","dept",16],["Location","loc",18],["Shift","shift",9],["Severity","sev",10],["Finding / Violation","desc",46],["PTW No.","ptw",10],["Assigned To","resp",30],["Person","person",16],["Reported By","by",28],["Due Date","due",12],["Status","status",11],["Corrective Action","ca",38],["Action Date","caDate",12],["Days to Close","dtc",10],["Evidence Photos","ev",10],["Period Key","key",16]],D.obs,["date","due","caDate"]);
+ sheet(IN,[["No.","no",14],["Date","date",12],["Time","time",8],["Type","type",12],["Injury","inj",12],["Lost Days","lost",9],["Department","dept",16],["Shift","shift",9],["Severity","sev",10],["Description / Root Cause","desc",50],["Assigned To","resp",30],["Reported By","by",28],["Evidence Photos","ev",10],["Period Key","key",16]],D.inc,["date"]);
+ sheet(PL,[["Month","month",11],["Activity","activity",24],["Planned","planned",10],["Conducted","conducted",11],["Completion","pct",12],["Period Key","key",16]],D.plan,[]);
+ PL.getColumn("pct").numFmt="0%";
+ const tintS={Overdue:["FFFFE5E3","FFD70015"],Closed:["FFE3F6E8","FF1E7A3C"],Open:["FFFFF0D9","FFB35C00"]};
+ OB.getColumn("status").eachCell((c,r)=>{const t=tintS[c.value];if(r>1&&t){c.fill=fill(t[0]);c.font={bold:true,color:{argb:t[1]}};c.alignment={horizontal:"center",vertical:"top"}}});
+ OB.getColumn("sev").eachCell((c,r)=>{if(r>1&&c.value==="High")c.font={bold:true,color:{argb:"FFD70015"}}});
+ IN.getColumn("inj").eachCell((c,r)=>{if(r>1&&c.value==="LTI")c.font={bold:true,color:{argb:"FFD70015"}}});
+ // ---- Summary ----
+ const cl=(ws,k)=>{const l=ws.getColumn(k).letter;return"'"+ws.name+"'!$"+l+":$"+l};
+ const M=k=>D.per==="All time"||String(k).includes("|"+D.per+"|"),ob=D.obs.filter(r=>M(r.key)),ic=D.inc.filter(r=>M(r.key)),pl=D.plan.filter(r=>M(r.key));
+ SM.columns=[{width:36},{width:16},{width:14},{width:14},{width:14},{width:14},{width:16},{width:34}];
+ SM.mergeCells("A1:H1");let c=SM.getCell("A1");c.value="CPF HSE Performance Indicators";c.font={bold:true,size:22,color:{argb:WHITE}};c.fill=fill(NAVY);c.alignment={vertical:"middle",indent:1};SM.getRow(1).height=44;
+ SM.mergeCells("A2:H2");c=SM.getCell("A2");c.value="Observations \u00b7 Incidents \u00b7 Corrective Actions \u2014 generated "+D.today;c.font={italic:true,color:{argb:"FF8E8E93"}};c.alignment={indent:1};
+ c=SM.getCell("A4");c.value="Period \u25b8";c.font={bold:true,size:13};c.alignment={horizontal:"right",vertical:"middle"};
+ c=SM.getCell("B4");c.value=D.per;c.font={bold:true,size:13,color:{argb:"FF0B3D6E"}};c.fill=fill("FFFFF2CC");c.border=bd;c.alignment={horizontal:"center",vertical:"middle"};
+ c.dataValidation={type:"list",allowBlank:false,showErrorMessage:true,errorTitle:"Period",error:"Please choose a period from the list.",showInputMessage:true,promptTitle:"Period",prompt:"Choose a period. All figures below update.",formulae:["Lists!$A$1:$A$"+D.periods.length]};
+ SM.mergeCells("C4:H4");c=SM.getCell("C4");c.value="\u25c0 Pick a period from the drop-down list. Every number below recalculates.";c.font={italic:true,color:{argb:"FF8E8E93"}};c.alignment={vertical:"middle"};SM.getRow(4).height=26;
+ SM.getCell("A5").value="filter (do not edit)";SM.getCell("A5").font={size:8,color:{argb:"FFAAAAAA"}};SM.getCell("A5").alignment={horizontal:"right"};
+ c=SM.getCell("B5");c.value={formula:'IF($B$4="All time","|*","*|"&$B$4&"|*")',result:D.per==="All time"?"|*":"*|"+D.per+"|*"};c.font={size:8,color:{argb:"FFAAAAAA"}};
+ const OK=cl(OB,"key"),OS=cl(OB,"status"),IK=cl(IN,"key"),PK=cl(PL,"key");let r=7;
+ const sec=t=>{SM.mergeCells(r,1,r,8);const x=SM.getCell(r,1);x.value=t;x.font={bold:true,size:13,color:{argb:WHITE}};x.fill=fill(BLUE);x.alignment={vertical:"middle",indent:1};SM.getRow(r).height=26;r++};
+ const kv=(label,f,res,note,fmt)=>{SM.getCell(r,1).value=label;SM.getCell(r,1).font={bold:true};const v=SM.getCell(r,2);v.value={formula:f,result:res};v.font={bold:true,size:13};v.alignment={horizontal:"center"};if(fmt)v.numFmt=fmt;v.border=bd;SM.mergeCells(r,3,r,8);const n=SM.getCell(r,3);n.value=note;n.font={color:{argb:"FF6B6B70"}};n.alignment={indent:1,vertical:"middle"};SM.getRow(r).height=20;r++;return r-1};
+ sec("Key figures");
+ const nT=ob.length,nO=ob.filter(x=>x.status==="Open").length,nC=ob.filter(x=>x.status==="Closed").length,nV=ob.filter(x=>x.status==="Overdue").length,rT=kv("Observations logged","COUNTIFS("+OK+",$B$5)",nT,"All findings logged in the period.");
+ const rO=kv("Open","COUNTIFS("+OK+",$B$5,"+OS+',"Open")',nO,"Not closed yet; the due date has not passed.");
+ const rC=kv("Closed","COUNTIFS("+OK+",$B$5,"+OS+',"Closed")',nC,"Corrective action recorded (action done).");
+ kv("Overdue","COUNTIFS("+OK+",$B$5,"+OS+',"Overdue")',nV,"The due date passed and no corrective action was recorded.");
+ kv("Closure rate","IF(B"+rT+"=0,0,B"+rC+"/B"+rT+")",nT?nC/nT:0,"Closed \u00f7 observations logged.","0%");
+ const nI=ic.length;kv("Incidents & near misses","COUNTIFS("+IK+",$B$5)",nI,"Records in the Incidents sheet.");
+ kv("Lost-time injuries (LTI)","COUNTIFS("+IK+",$B$5,"+cl(IN,"inj")+',"LTI")',ic.filter(x=>x.inj==="LTI").length,"Injuries that caused lost days.");
+ const pP=pl.reduce((a,x)=>a+x.planned,0),pC=pl.reduce((a,x)=>a+x.conducted,0);
+ const rP=kv("Planned activities","SUMIFS("+cl(PL,"planned")+","+PK+",$B$5)",pP,"Audits, inspections, tours, drills planned.");
+ const rQ=kv("Conducted activities","SUMIFS("+cl(PL,"conducted")+","+PK+",$B$5)",pC,"Activities actually carried out.");
+ kv("Plan completion","IF(B"+rP+"=0,0,MIN(B"+rQ+",B"+rP+")/B"+rP+")",pP?Math.min(pC,pP)/pP:0,"Conducted \u00f7 planned.","0%");
+ r++;
+ const table=(title,label,labels,key)=>{sec(title);const h=SM.getRow(r);["",["Total"],["Open"],["Closed"],["Overdue"],["Closure %"]].forEach((t,i)=>{h.getCell(i+1).value=i?t[0]:label});hdr(h,6);r++;const a=r;
+  labels.forEach(l=>{const rows=ob.filter(x=>x[key]===l),n=rows.length,cn=s=>rows.filter(x=>x.status===s).length,base="COUNTIFS("+cl(OB,key)+",$A"+r+","+OK+",$B$5";
+   SM.getCell(r,1).value=l;SM.getCell(r,1).border=bd;
+   [[2,base+")",n],[3,base+","+OS+',"Open")',cn("Open")],[4,base+","+OS+',"Closed")',cn("Closed")],[5,base+","+OS+',"Overdue")',cn("Overdue")]].forEach(z=>{const x=SM.getCell(r,z[0]);x.value={formula:z[1],result:z[2]};x.border=bd;x.alignment={horizontal:"center"}});
+   const x=SM.getCell(r,6);x.value={formula:"IF(B"+r+'=0,"",D'+r+"/B"+r+")",result:n?cn("Closed")/n:""};x.numFmt="0%";x.border=bd;x.alignment={horizontal:"center"};r++});
+  SM.addConditionalFormatting({ref:"B"+a+":B"+(r-1),rules:[{type:"dataBar",gradient:false,cfvo:[{type:"num",value:0},{type:"max"}],color:{argb:"FF8EC5FF"}}]});
+  SM.addConditionalFormatting({ref:"E"+a+":E"+(r-1),rules:[{type:"cellIs",operator:"greaterThan",formulae:[0],style:{font:{bold:true,color:{argb:"FFD70015"}},fill:fill("FFFFE5E3")}}]});r++};
+ table("By department","Department",D.lists.DEPTS,"dept");table("By activity type","Activity type",D.lists.FORMS,"form");table("By severity","Severity",D.lists.SEV,"sev");table("By category","Category",D.lists.CATS,"cat");table("By shift","Shift",D.lists.SHIFTS,"shift");table("By reported by (who logs the findings)","Reported by",D.lists.TEAM,"by");
+ sec("Incidents by type");{const h=SM.getRow(r);["Type","Total","LTI","Lost days"].forEach((t,i)=>{h.getCell(i+1).value=t});hdr(h,4);r++;
+  D.lists.INC.forEach(t=>{const rows=ic.filter(x=>x.type===t),b="COUNTIFS("+cl(IN,"type")+",$A"+r+","+IK+",$B$5";SM.getCell(r,1).value=t;SM.getCell(r,1).border=bd;
+   [[2,b+")",rows.length],[3,b+","+cl(IN,"inj")+',"LTI")',rows.filter(x=>x.inj==="LTI").length],[4,"SUMIFS("+cl(IN,"lost")+","+cl(IN,"type")+",$A"+r+","+IK+",$B$5)",rows.reduce((a,x)=>a+x.lost,0)]].forEach(z=>{const x=SM.getCell(r,z[0]);x.value={formula:z[1],result:z[2]};x.border=bd;x.alignment={horizontal:"center"}});r++})}r++;
+ sec("Planned vs conducted");{const h=SM.getRow(r);["Activity","Planned","Conducted","Completion"].forEach((t,i)=>{h.getCell(i+1).value=t});hdr(h,4);r++;
+  D.lists.ACT.forEach(t=>{const rows=pl.filter(x=>x.activity===t),p=rows.reduce((a,x)=>a+x.planned,0),q=rows.reduce((a,x)=>a+x.conducted,0);SM.getCell(r,1).value=t;SM.getCell(r,1).border=bd;
+   [[2,"SUMIFS("+cl(PL,"planned")+","+cl(PL,"activity")+",$A"+r+","+PK+",$B$5)",p],[3,"SUMIFS("+cl(PL,"conducted")+","+cl(PL,"activity")+",$A"+r+","+PK+",$B$5)",q]].forEach(z=>{const x=SM.getCell(r,z[0]);x.value={formula:z[1],result:z[2]};x.border=bd;x.alignment={horizontal:"center"}});
+   const x=SM.getCell(r,4);x.value={formula:"IF(B"+r+'=0,"",MIN(C'+r+",B"+r+")/B"+r+")",result:p?Math.min(q,p)/p:""};x.numFmt="0%";x.border=bd;x.alignment={horizontal:"center"};r++})}r++;
+ sec("Safety indicators (calculated in the app when this file was exported for: "+D.per+")");
+ [["TRIR (Recordables \u00d7 200,000 \u00f7 man-hours)",D.stat.trir==null?"-":+D.stat.trir.toFixed(2)],["LTIFR (LTI \u00d7 1,000,000 \u00f7 man-hours)",D.stat.ltifr==null?"-":+D.stat.ltifr.toFixed(2)],["Days without an incident",D.stat.dwi],["Days without an LTI",D.stat.dwl]].forEach(z=>{SM.getCell(r,1).value=z[0];SM.getCell(r,1).font={bold:true};const v=SM.getCell(r,2);v.value=z[1];v.font={bold:true,size:13};v.alignment={horizontal:"center"};v.border=bd;r++});
+ SM.pageSetup={orientation:"portrait",fitToPage:true,fitToWidth:1,fitToHeight:0};
+ // ---- Analysis ----
+ AN.columns=[{width:4},{width:120}];AN.mergeCells("A1:B1");c=AN.getCell("A1");c.value="Data Analysis \u2014 "+D.per;c.font={bold:true,size:20,color:{argb:WHITE}};c.fill=fill(NAVY);c.alignment={vertical:"middle",indent:1};AN.getRow(1).height=40;
+ AN.mergeCells("A2:B2");c=AN.getCell("A2");c.value="Snapshot generated "+D.today+" for the period above. Change the period in the app and export again for another period; the Summary sheet recalculates by itself.";c.font={italic:true,color:{argb:"FF8E8E93"}};c.alignment={wrapText:true,indent:1};AN.getRow(2).height=32;
+ let q=4;const block=(t,col,items)=>{AN.mergeCells(q,1,q,2);const h=AN.getCell(q,1);h.value=t;h.font={bold:true,size:13,color:{argb:WHITE}};h.fill=fill(col);h.alignment={vertical:"middle",indent:1};AN.getRow(q).height=26;q++;
+  (items.length?items:["Nothing notable in this period."]).forEach(x=>{AN.getCell(q,1).value="\u2022";AN.getCell(q,1).alignment={horizontal:"center",vertical:"top"};const y=AN.getCell(q,2);y.value=x;y.alignment={wrapText:true,vertical:"top"};AN.getRow(q).height=Math.max(20,Math.ceil(x.length/105)*17);q++});q++};
+ block("Summary \u2013 what we did and what we have",BLUE,D.A.sum);block("Strengths","FF1E9E63",D.A.str);block("Weaknesses","FFD70015",D.A.weak);block("Recommended actions","FF5856D6",D.A.act);
+ AN.pageSetup={orientation:"portrait",fitToPage:true,fitToWidth:1,fitToHeight:0};
+ return wb.xlsx.writeBuffer()}
+function loadScript(u){return new Promise((ok,no)=>{if(window.ExcelJS)return ok();const e=document.createElement("script");e.src=u;e.onload=ok;e.onerror=()=>no(new Error("load"));document.head.appendChild(e)})}
+async function expX(){try{$("#st").textContent="Building Excel\u2026";try{await loadScript("https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js")}catch(e){await loadScript("https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js")}
+ const buf=await buildXlsx(window.ExcelJS,exportData());dl("CPF-HSE-Performance-"+perLabel().replace(/\s+/g,"-")+"-"+today()+".xlsx",buf);$("#st").textContent="Excel ready"}catch(e){$("#st").textContent="Excel failed: "+(e.message||e)}}
+
 function ring(p,col,txt){return `<svg viewBox="0 0 100 100" width="120" height="120"><circle cx="50" cy="50" r="42" fill="none" stroke="var(--bd)" stroke-width="10"/><circle cx="50" cy="50" r="42" fill="none" stroke="${col}" stroke-width="10" stroke-linecap="round" pathLength="100" stroke-dasharray="${p} 100" transform="rotate(-90 50 50)"/><text x="50" y="56" text-anchor="middle" font-size="18" font-weight="700" fill="var(--tx)">${txt}</text></svg>`}
 function donut(a){const t=a.reduce((s,x)=>s+x[0],0)||1;let off=0;return `<svg viewBox="0 0 100 100" width="120" height="120"><circle cx="50" cy="50" r="38" fill="none" stroke="var(--bd)" stroke-width="14"/>${a.map(x=>{const p=x[0]/t*100,s=`<circle cx="50" cy="50" r="38" fill="none" stroke="${x[1]}" stroke-width="14" pathLength="100" stroke-dasharray="${p} ${100-p}" stroke-dashoffset="${-off}" transform="rotate(-90 50 50)"/>`;off+=p;return s}).join("")}<text x="50" y="56" text-anchor="middle" font-size="18" font-weight="700" fill="var(--tx)">${a.reduce((s,x)=>s+x[0],0)}</text></svg>`}
 function visuals(o,c,comp){const mon=Array.from({length:12},(_,i)=>{const m=yr+"-"+String(i+1).padStart(2,"0"),r=o.filter(x=>(x.date||"").startsWith(m));return{l:m.slice(5),v:[r.length,r.filter(x=>x.status==="Closed").length]}});
@@ -270,7 +500,7 @@ async function rmEv(col,id,r){const o=S[col].find(x=>x.id===id);if(o&&confirm("R
 let imp=[],impMsg="",impEv="";
 const rr=()=>{foc=false;render()};
 async function dl(n,d){try{let c=null;try{c=await claude.use("downloads")}catch(e){}if(c)await c.save({filename:n,data:d});else{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([d]));a.download=n;a.click()}$("#st").textContent="Saved"}catch(e){$("#st").textContent="Download failed: "+(e.message||e.code||"")}}
-function expX(){const wb=XLSX.utils.book_new(),add=(n,a)=>XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(a),n);
+function expXOld(){const wb=XLSX.utils.book_new(),add=(n,a)=>XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(a),n);
  add("Observations",S.obs.map(x=>({No:x.no||"",Date:x.date,Category:x.cat||"",Shift:x.shift||"",PTW:x.ptw||"",ActivityType:x.form,Dept:x.dept,Location:x.loc,Finding:x.desc,Severity:x.sev,AssignedTo:x.resp,Person:x.person||"",ReportedBy:x.by,Due:x.due,Status:st(x),CorrectiveAction:x.ca||"",ActionDate:x.caDate||"",ClosedOn:x.closed||""})));
  add("Incidents",S.inc.map(x=>({Date:x.date,Time:x.time||"",Type:x.type,Shift:x.shift||"",Injury:x.inj||"None",LostDays:x.lost||0,Dept:x.dept,Description:x.desc,Severity:x.sev,AssignedTo:x.resp,ReportedBy:x.by})));
  add("Planned vs Conducted",S.plan.map(x=>({Month:x.month,Activity:x.activity,Planned:x.planned,Conducted:x.conducted})));
@@ -278,7 +508,7 @@ function expX(){const wb=XLSX.utils.book_new(),add=(n,a)=>XLSX.utils.book_append
 async function expP(){try{$("#st").textContent="Creating PDF…";
  const w=document.createElement("div");w.setAttribute("dir","rtl");w.style.cssText="position:fixed;left:-9999px;top:0;width:1000px;padding:16px;background:#fff;color:#14202e;--bg:#f3f5f8;--card:#fff;--tx:#14202e;--mu:#667487;--bd:#e2e7ee;--pr:#0b5cab;--pl:#c7d3e2;font-family:Tahoma,Arial,sans-serif";
  const op=S.obs.filter(x=>st(x)!=="Closed");
- w.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center"><img src="${LOGO}" height="32">${SAFE}</div><h2>CPF HSE Monthly Report ${yr} — ${today()}</h2>`+dash().replace(/<select.*?<\/select>/,"")+`<div class="cd"><h3>Open / Overdue Actions</h3><table><tr><th>Date</th><th>Department</th><th>Description</th><th>Assigned To</th><th>Due</th><th>Status</th></tr>${op.map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.dept)}</td><td>${esc(x.desc)}</td><td>${esc(x.resp)}</td><td>${esc(x.due||"-")}</td><td>${st(x)}</td></tr>`).join("")}</table></div>`;
+ w.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center"><img src="${LOGO}" height="32">${SAFE}</div><h2>CPF HSE Performance Report · ${perLabel()} — ${today()}</h2>`+dash(true)+`<div class="cd"><h3>Open / Overdue Actions</h3><table><tr><th>Date</th><th>Department</th><th>Description</th><th>Assigned To</th><th>Due</th><th>Status</th></tr>${op.map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.dept)}</td><td>${esc(x.desc)}</td><td>${esc(x.resp)}</td><td>${esc(x.due||"-")}</td><td>${st(x)}</td></tr>`).join("")}</table></div>`;
  document.body.appendChild(w);const c=await html2canvas(w,{scale:1.5,backgroundColor:"#fff"});w.remove();
  const p=new jspdf.jsPDF("p","pt","a4"),W=p.internal.pageSize.getWidth(),H=p.internal.pageSize.getHeight(),iw=W-20,ih=c.height*iw/c.width,im=c.toDataURL("image/jpeg",.9);
  for(let y=0;y<ih;y+=H-20){if(y)p.addPage();p.addImage(im,"JPEG",10,10-y,iw,ih)}
@@ -323,7 +553,7 @@ function dlg(t,html,fn,lock){const d=document.createElement("div");d.style.cssTe
  d.firstChild.onsubmit=async e=>{e.preventDefault();try{await fn(Object.fromEntries(new FormData(e.target)));d.remove()}catch(x){d.querySelector(".er").textContent=x.message||"Error"}};document.body.appendChild(d)}
 function pwdSelf(lock){dlg(lock?"Set your own password":"Change my password",'<label>Current password<input name="o" type="password" required></label><label>New password (6+ characters)<input name="n" type="password" required minlength="6"></label>',async f=>{await jf("POST","api/password",{o:f.o,n:f.n});ME.mc=0},lock)}
 function loginUI(msg){const x=document.getElementById("lg");if(x)x.remove();const d=document.createElement("div");d.id="lg";d.style.cssText="position:fixed;inset:0;background:var(--bg);z-index:200;display:flex;align-items:center;justify-content:center;padding:16px";
- d.innerHTML=`<form class="cd" style="width:min(380px,100%);margin:0;display:grid;gap:14px;text-align:center"><div style="display:flex;justify-content:center;align-items:center;gap:12px"><img src="${LOGO}" style="height:32px;background:#fff;border-radius:6px;padding:3px 8px">${SAFE}</div><h3 style="margin:0;border:0">CPF HSE Observation Indicators</h3><label style="text-align:start">Username<input name="u" autocomplete="username" autocapitalize="none" required></label><label style="text-align:start">Password<input name="p" type="password" autocomplete="current-password" required></label><div class="er" style="color:var(--er);font-size:12px;min-height:16px">${esc(msg||"")}</div><button class="btn">Sign in</button></form>`;
+ d.innerHTML=`<form class="cd" style="width:min(380px,100%);margin:0;display:grid;gap:14px;text-align:center"><div style="display:flex;justify-content:center;align-items:center;gap:12px"><img src="${LOGO}" style="height:32px;background:#fff;border-radius:6px;padding:3px 8px">${SAFE}</div><h3 style="margin:0;border:0">CPF HSE Performance Indicators</h3><label style="text-align:start">Username<input name="u" autocomplete="username" autocapitalize="none" required></label><label style="text-align:start">Password<input name="p" type="password" autocomplete="current-password" required></label><div class="er" style="color:var(--er);font-size:12px;min-height:16px">${esc(msg||"")}</div><button class="btn">Sign in</button></form>`;
  d.firstChild.onsubmit=async e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target));try{const r=await jf("POST","api/login",{u:f.u,p:f.p});ME=r.user;d.remove();boot()}catch(x){d.querySelector(".er").textContent=x.message}};document.body.appendChild(d)}
 let USERS=[],ul=false;
 async function loadUsers(){if(ul)return;ul=true;try{USERS=(await jf("GET","api/users")).users;if(tab==="users")rr()}catch(e){}ul=false}
@@ -349,6 +579,9 @@ function roleUI(){const r=ME&&ME.role;if(!r)return;
  $("#st").textContent="Connected – shared team storage";
  ["obs","inc","plan","mh","cfg"].forEach(c=>db.collection(c).onSnapshot(s=>{S[c]=s.docs.map(d=>({...d.data(),id:d.id}));foc=false;if(!document.activeElement||!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))render()}));
 })();
+var dip=null;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();dip=e;const b=document.getElementById("inst");if(b){b.style.display="";b.onclick=async()=>{dip.prompt();try{await dip.userChoice}catch(x){}b.style.display="none"}}});
+window.addEventListener("appinstalled",()=>{const b=document.getElementById("inst");if(b)b.style.display="none"});
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
 </body>
 </html>
