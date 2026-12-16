@@ -120,6 +120,28 @@ header{justify-content:flex-start}header h1{flex:1;min-width:190px}.sfi{display:
 .dn{display:flex;gap:26px;align-items:center;flex-wrap:wrap}.dn svg{width:170px;height:170px;flex:none}.dn .lg2{flex:1;min-width:230px;margin:0}
 .mix{display:flex;height:24px;border-radius:9px;overflow:hidden;background:var(--fill);margin:8px 0}.mix i{display:flex;align-items:center;justify-content:center;color:#fff;font-style:normal;font-size:11px;font-weight:700}
 .sub{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--mu);margin:20px 0 0}.sub:first-of-type{margin-top:0}
+
+/* Advanced management analytics */
+.ax{padding:26px;background:linear-gradient(145deg,var(--card),color-mix(in srgb,var(--pr) 3%,var(--card)))}
+.ax-head{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;margin-bottom:18px;flex-wrap:wrap}
+.ax-head h3{font-size:21px;margin:4px 0 5px}.ax-head p,.ax-note{color:var(--mu);font-size:12px;margin:0}
+.ax-eyebrow{font-size:10px;font-weight:800;letter-spacing:1.4px;color:var(--pr)}
+.ax-chip{border:1px solid var(--bd);border-radius:99px;padding:7px 12px;font-size:11px;font-weight:700;background:var(--fill)}
+.ax-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0}
+.ax-k{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;min-width:0}
+.ax-k span,.ax-k small{display:block;color:var(--mu);font-size:11px}.ax-k b{display:block;font-size:26px;letter-spacing:-.8px;margin:7px 0}.ax-k small{line-height:1.4}
+.ax-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.ax-panel{background:var(--card);border:1px solid var(--bd);border-radius:15px;padding:17px;min-width:0}
+.ax-panel h4{font-size:13px;margin:0 0 5px}.ax-panel .ax-note{margin-bottom:13px}
+.ax-bar-row{display:grid;grid-template-columns:115px 1fr 25px;gap:9px;align-items:center;margin:12px 0;font-size:11px}
+.ax-bar-row>div{height:9px;border-radius:20px;background:var(--fill);overflow:hidden}.ax-bar-row i{display:block;height:100%;border-radius:20px}
+.ax-bar-row b{text-align:right;font-size:12px}
+.ax-trend{display:flex;gap:12px;margin:17px 0}.ax-trend>div{flex:1;background:var(--fill);border-radius:12px;padding:13px}.ax-trend small{display:block;color:var(--mu);font-size:10px}.ax-trend b{font-size:26px;display:block;margin-top:5px}
+.ax-insight{font-size:12px;line-height:1.6;margin:0;color:var(--tx)}
+.ax-signals{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}.ax-signals li{border-left:3px solid var(--bd);padding:2px 0 2px 10px}.ax-signals li.danger{border-color:var(--er)}.ax-signals li.warn{border-color:var(--wn)}.ax-signals li.good{border-color:var(--ok)}.ax-signals b,.ax-signals span{display:block}.ax-signals b{font-size:12px}.ax-signals span{font-size:11px;color:var(--mu);margin-top:3px;line-height:1.4}
+.ax-foot{border-top:1px solid var(--bd);padding-top:12px;margin:16px 0 0;color:var(--mu);font-size:10px;line-height:1.5}
+@media(max-width:760px){.ax-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.ax-grid{grid-template-columns:1fr}.ax{padding:18px}.ax-k b{font-size:22px}}
+
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
@@ -346,6 +368,35 @@ function vbars(g,ser){const mx=Math.max(1,...g.flatMap(x=>x.v));return'<div clas
 function hico(c,p){return'<i class="ic s2" style="background:'+tint(c,.16)+";color:"+c+'">'+ic(P[p],16)+"</i>"}
 function safetyKpi(s){const k=(v,l,c)=>'<div class="k" style="border-color:'+c+'"><b>'+v+"</b><span>"+l+"</span></div>";
  return'<div class="kp">'+k(s.trir==null?"-":s.trir.toFixed(2),"TRIR (Recordables \u00d7 200,000 \u00f7 MH)","#7b4fd1")+k(s.ltifr==null?"-":s.ltifr.toFixed(2),"LTIFR (LTI \u00d7 1,000,000 \u00f7 MH)","#7b4fd1")+k(s.dwi,"Days w/o Incident","#1e9e63")+k(s.dwl,"Days w/o LTI","#1e9e63")+"</div>"}
+
+function advancedAnalysis(s){
+ const o=s.o||[], unsafe=o.filter(x=>x.cat!=="Positive Observation"), total=unsafe.length;
+ const weight={High:5,Medium:3,Low:1}, risk=unsafe.reduce((n,x)=>n+(weight[x.sev]||0),0);
+ const riskIndex=total?Math.round(risk/(total*5)*100):null;
+ const topDept=s.dep.filter(x=>x.n).sort((a,b)=>b.n-a.n)[0];
+ const locRows=Object.entries(unsafe.reduce((m,x)=>{const k=String(x.loc||"").trim();if(k)m[k]=(m[k]||0)+1;return m},{})).sort((a,b)=>b[1]-a[1]);
+ const open=o.filter(x=>st(x)!=="Closed"), aged=[0,0,0,0];
+ open.forEach(x=>{const age=x.date?Math.max(0,Math.floor((new Date(today())-new Date(x.date))/864e5)):null;if(age==null)return;aged[age<=7?0:age<=14?1:age<=30?2:3]++});
+ const missingDate=o.filter(x=>!x.date).length,missingOwner=o.filter(x=>!x.resp).length,missingDue=o.filter(x=>!x.due).length,missingDept=o.filter(x=>!x.dept).length;
+ const months=[...new Set(o.map(x=>(x.date||"").slice(0,7)).filter(x=>/^\d{4}-\d{2}$/.test(x)))].sort();
+ const last=months.at(-1),prev=months.at(-2),count=m=>o.filter(x=>(x.date||"").startsWith(m)).length;
+ const delta=last&&prev?count(last)-count(prev):null,deltaPct=last&&prev&&count(prev)?Math.round(delta/count(prev)*100):null;
+ const repeat=locRows.length&&locRows[0][1]>=2?locRows[0]:null;
+ const kpi=(v,l,sub,c)=>`<div class="ax-k"><span>${l}</span><b style="color:${c||'var(--tx)'}">${v}</b><small>${sub||''}</small></div>`;
+ const bar=(label,n,max,color)=>`<div class="ax-bar-row"><span>${esc(label)}</span><div><i style="width:${max?Math.max(2,n/max*100):0}%;background:${color}"></i></div><b>${n}</b></div>`;
+ const maxAge=Math.max(1,...aged);
+ const completeness=Math.round((o.length*4-(missingDate+missingOwner+missingDue+missingDept))/(o.length*4)*100)||0;
+ const riskLabel=riskIndex==null?"No data":riskIndex>=70?"Elevated":riskIndex>=40?"Moderate":"Lower";
+ return `<section class="cd ax"><div class="ax-head"><div><span class="ax-eyebrow">MANAGEMENT INTELLIGENCE</span><h3>Advanced HSE Data Analysis</h3><p>Evidence-led indicators · ${esc(perLabel())} · ${total} unsafe findings assessed</p></div><span class="ax-chip">${riskLabel} risk profile</span></div>
+ <div class="ax-kpis">${kpi(riskIndex==null?"—":riskIndex+"/100","Weighted Risk Index","High = 5 · Medium = 3 · Low = 1",riskIndex>=70?"var(--er)":riskIndex>=40?"var(--wn)":"var(--ok)")}${kpi(topDept?topDept.l:"—","Highest-volume department",topDept?topDept.n+" findings":"No records")}${kpi(repeat?repeat[1]:"—","Most repeated location",repeat?esc(repeat[0]):"No repeated location")}${kpi(completeness+"%","Record completeness","Date · owner · due date · department")}</div>
+ <div class="ax-grid">
+ <div class="ax-panel"><h4>Open-action ageing</h4><p class="ax-note">Age calculated from observation date to today.</p>${bar("0–7 days",aged[0],maxAge,"#1e9e63")}${bar("8–14 days",aged[1],maxAge,"#0b8fc5")}${bar("15–30 days",aged[2],maxAge,"#e8a317")}${bar("Over 30 days",aged[3],maxAge,"#d23b3b")}</div>
+ <div class="ax-panel"><h4>Reporting trend</h4>${last?`<div class="ax-trend"><div><small>Latest month · ${last}</small><b>${count(last)}</b></div><div><small>Previous · ${prev||"N/A"}</small><b>${prev?count(prev):"—"}</b></div></div><p class="ax-insight">${prev?(delta>0?"▲":delta<0?"▼":"●")+" "+Math.abs(delta)+" observations "+(delta>0?"higher":delta<0?"lower":"unchanged")+" versus the previous month"+(deltaPct!=null?" ("+(deltaPct>0?"+":"")+deltaPct+"%)":"")+".":"A second month is required for a month-on-month comparison."}</p>`:"<p class='ax-note'>No dated observations are available for trend analysis.</p>"}</div>
+ <div class="ax-panel"><h4>Data-quality exceptions</h4><p class="ax-note">Records missing key management fields.</p>${bar("Missing date",missingDate,Math.max(1,o.length),"#667487")}${bar("Missing action owner",missingOwner,Math.max(1,o.length),"#d23b3b")}${bar("Missing target date",missingDue,Math.max(1,o.length),"#e8a317")}${bar("Missing department",missingDept,Math.max(1,o.length),"#0b8fc5")}</div>
+ <div class="ax-panel"><h4>Priority signals</h4><ul class="ax-signals">${s.Z.Overdue?`<li class="danger"><b>${s.Z.Overdue} overdue actions</b><span>Escalate owners and agree recovery dates.</span></li>`:"<li class='good'><b>No overdue actions recorded</b><span>Maintain routine follow-up and verification.</span></li>"}${o.filter(x=>x.sev==="High"&&st(x)!=="Closed").length?`<li class="danger"><b>${o.filter(x=>x.sev==="High"&&st(x)!=="Closed").length} high-severity open findings</b><span>Prioritise risk controls and management review.</span></li>`:""}${repeat?`<li class="warn"><b>Repeat location: ${esc(repeat[0])}</b><span>Investigate underlying causes and verify sustained controls.</span></li>`:""}${missingOwner||missingDue?`<li class="warn"><b>${missingOwner+missingDue} ownership / target-date gaps</b><span>Complete action accountability and deadlines.</span></li>`:""}</ul></div>
+ </div><p class="ax-foot">Methodology: risk index is a weighted average of unsafe findings only. Positive observations are excluded. Ageing uses calendar days. Missing-field rate is based on the four fields shown. These indicators describe recorded data and do not establish causation.</p></section>`;
+}
+
 function dash(pdf){const s=stats(),A=analyze(s),T=s.T,Z=s.Z;
  const kk=(ac,v,l)=>'<div class="k"'+(ac?' style="border-color:'+ac+'"':"")+"><b>"+v+"</b><span>"+l+"</span></div>";
  const li=(a,c)=>a.length?a.map(t=>'<li><i class="bu" style="background:'+c+'"></i><span>'+esc(t)+"</span></li>").join(""):'<li class="mu">Nothing notable in this period.</li>';
@@ -369,7 +420,7 @@ function dash(pdf){const s=stats(),A=analyze(s),T=s.T,Z=s.Z;
  +card("Monthly Trend "+Y,"trend",C.closed,vbars(mon,[["Raised",C.blue],["Closed",C.closed]])+legend([[C.blue,"Raised","Findings logged in the month."],[C.closed,"Closed","Of those findings, how many are closed now."]]))
  +"</div>";
  return alertBar()+(pdf?"":'<div class="prow"><div><b>Period</b> '+perSel()+'</div><span class="mu">Everything below follows the selected period.</span></div>')
- +'<div class="kp">'+kk("",s.planPct==null?"\u2013":s.planPct+"%","Planned vs Conducted %")+kk("",T,"Total Observations")+kk("var(--wn)",Z.Open,"Open")+kk("var(--ok)",Z.Closed,"Closed")+kk("var(--er)",Z.Overdue,"Overdue")+"</div>"+safetyKpi(s)+an+charts}
+ +'<div class="kp">'+kk("",s.planPct==null?"\u2013":s.planPct+"%","Planned vs Conducted %")+kk("",T,"Total Observations")+kk("var(--wn)",Z.Open,"Open")+kk("var(--ok)",Z.Closed,"Closed")+kk("var(--er)",Z.Overdue,"Overdue")+"</div>"+safetyKpi(s)+an+advancedAnalysis(s)+charts}
 
 /* ===== v3: professional Excel export (ExcelJS) ===== */
 function exportData(){const s=stats(),A=analyze(s),p=periods(),dt=v=>v?new Date(v+"T00:00:00Z"):null;

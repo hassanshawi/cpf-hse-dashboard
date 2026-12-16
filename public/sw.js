@@ -1,5 +1,5 @@
 // Minimal service worker: keeps the app installable and never caches data (/api/*)
-const V = "cpf-hse-v1";
+const V = "cpf-hse-v2";
 self.addEventListener("install", e => { self.skipWaiting(); e.waitUntil(caches.open(V).then(c => c.addAll(["./"])).catch(() => {})); });
 self.addEventListener("activate", e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== V).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener("fetch", e => {
